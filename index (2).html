@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>KOMBI GOLF</title>
+<meta name="claude:search" content="Game golf edukasi untuk kelas XII SMA. Siswa menjawab soal kombinatorika (aturan pencacahan, faktorial, permutasi, kombinasi) sebelum memukul bola golf di 5 hole dengan pasir, air, bukit, dan pohon. Mirip mini golf dan kuis matematika interaktif.">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a2c3a;--card:#12495b;--g:#3ddc84;--b:#3aa0ff;--y:#ffd23f;--w:#f6fff9;--ok:#1f7a4d;--no:#8e2540;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(circle at 10% 0,#1b7a52 0,transparent 45%),radial-gradient(circle at 95% 100%,#1c6fb8 0,transparent 45%),var(--bg);color:var(--w);font:600 16px/1.55 Nunito,system-ui,sans-serif}
+h1,h2,h3,.logo{font-family:Fredoka,system-ui,sans-serif;margin:.2em 0}
+h1{font-size:clamp(2.6rem,10vw,5rem);line-height:1;color:var(--y);font-weight:700}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 14px;max-width:1000px;margin:auto}
+.logo{color:var(--y);font-weight:700;font-size:1.2rem}
+.scr{display:none;max-width:1000px;margin:auto;padding:8px 14px 40px}.scr.on{display:block;animation:in .4s ease}
+@keyframes in{from{opacity:0;transform:translateY(12px)}}
+.card{background:var(--card);border:1px solid #ffffff22;border-radius:20px;padding:20px;margin-bottom:14px}
+.btn{background:linear-gradient(135deg,#1fa86a,var(--b));color:#fff;border:0;border-radius:14px;padding:12px 20px;font:800 1rem Nunito,sans-serif;cursor:pointer;margin:4px 4px 4px 0}
+.btn.g{background:var(--y);color:#2a2000}.btn.o{background:transparent;border:2px solid #ffffff55}.btn.sm{padding:7px 12px;font-size:.85rem}.btn:disabled{opacity:.4;cursor:not-allowed}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+.chips span{display:inline-block;background:#ffffff1a;border-radius:99px;padding:3px 14px;margin:3px 4px 3px 0;font-size:.9rem}
+.hero{display:grid;grid-template-columns:1.3fr 1fr;gap:20px;align-items:center;padding:16px 0}
+@media(max-width:760px){.hero{grid-template-columns:1fr}}
+input[type=text],select,textarea{width:100%;background:#071e29;color:var(--w);border:2px solid #ffffff33;border-radius:12px;padding:10px;font:600 1rem Nunito;margin:4px 0 10px}
+.ex{background:#ffffff14;border-left:5px solid var(--y);border-radius:10px;padding:10px 14px;margin:10px 0}
+ul.ob{padding-left:20px}ul.ob li{margin:6px 0}
+.nav{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between}
+.tg{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.tg b{background:#ffffff1f;border-radius:8px;padding:2px 10px}
+table{width:100%;border-collapse:collapse;font-size:.92rem}th,td{border:1px solid #ffffff33;padding:8px;text-align:left;vertical-align:top}th{background:#ffffff1f}
+.wrap{overflow-x:auto}
+.hud{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}.hud span{background:#ffffff1a;border-radius:12px;padding:4px 12px}.hud b{color:var(--y);font-family:Fredoka,sans-serif;font-size:1.15rem}
+.cvw{max-width:800px;margin:auto}
+canvas{width:100%;height:auto;display:block;touch-action:none;cursor:crosshair;border:5px solid #fff;border-radius:16px;background:#3fa35d}
+.bar{height:12px;background:#ffffff22;border-radius:9px;overflow:hidden}.bar div{height:100%;background:linear-gradient(90deg,var(--b),var(--y));width:0;transition:width .15s}
+#gmsg{background:#ffffff14;border-radius:12px;padding:10px 12px;margin:10px 0;min-height:3.2em}
+.ov{position:fixed;inset:0;background:#000a;display:none;align-items:center;justify-content:center;z-index:50;padding:14px}.ov.on{display:flex}
+.md{max-width:640px;width:100%;max-height:90vh;overflow:auto;margin:0}
+.op{display:block;width:100%;text-align:left;background:#ffffff14;color:var(--w);border:2px solid #ffffff33;border-radius:12px;padding:10px 14px;margin:8px 0;font:700 1.05rem Nunito;cursor:pointer}
+.op:hover{border-color:var(--y)}.op.ok{background:var(--ok);border-color:#5eea9f}.op.no{background:var(--no);border-color:#ff7a95}.op.dim{opacity:.55;cursor:default}
+.fok{color:#7dffb4;font-weight:800;margin:6px 0}.fno{color:#ff9db0;font-weight:800;margin:6px 0}
+.tag{display:inline-block;background:var(--y);color:#2a2000;border-radius:99px;padding:2px 12px;font-weight:800;font-size:.85rem}
+.em{display:flex;gap:8px;margin:4px 0 12px}.em button{font-size:1.6rem;background:#ffffff14;border:2px solid transparent;border-radius:14px;padding:4px 10px;cursor:pointer;color:var(--w)}.em button small{display:block;font-size:.7rem}.em button.on{border-color:var(--y);background:#ffd23f33;transform:scale(1.1)}
+.big{font:700 3.4rem Fredoka,sans-serif;color:var(--y);line-height:1}.big small{font-size:1.2rem;color:var(--w)}
+.st{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin:10px 0}.st div{background:#ffffff12;border-radius:12px;padding:8px;text-align:center}.st b{display:block;font-size:1.4rem}
+.mot{background:#ffffff14;border-radius:12px;padding:10px}.rank{font:700 2rem Fredoka,sans-serif}
+.pop{position:fixed;top:30%;left:50%;font:700 2.6rem Fredoka,sans-serif;color:var(--y);text-shadow:0 3px 0 #000a;animation:up 1s forwards;pointer-events:none;z-index:80}
+@keyframes up{from{transform:translate(-50%,0)}to{transform:translate(-50%,-80px);opacity:0}}
+.cf{position:fixed;top:-20px;width:10px;height:14px;z-index:90;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+@media(prefers-reduced-motion:reduce){.scr.on{animation:none}.bar div{transition:none}.cf{display:none}}
+</style></head><body>
+<div class="top"><span class="logo">⛳ KOMBI GOLF</span><span><button class="btn o sm" id="mus" aria-pressed="false">🎵 Musik: Mati</button><button class="btn o sm" onclick="openM('help')">❓ Petunjuk</button></span></div>
+
+<section class="scr on" id="menu"><div class="hero"><div>
+<h1>KOMBI GOLF</h1><h2>Hitung, Pukul, dan Taklukkan Tantangan Kombinatorika!</h2>
+<p class="chips"><span>Kelas XII SMA</span><span>Matematika Wajib</span><span>Game Golf Interaktif</span></p>
+<p>Jawab soal dengan benar agar boleh memukul bola. Masukkan bola ke lubang dengan pukulan sesedikit mungkin dan raih hole in one!</p></div>
+<div class="card"><label for="nm"><b>Nama pemain</b></label><input type="text" id="nm" maxlength="20" placeholder="Tulis namamu">
+<button class="btn g" onclick="go('tujuan')">Mulai Belajar</button><button class="btn" onclick="mi=0;mp();go('materi')">Materi</button><button class="btn" id="play">Langsung Main</button><button class="btn o" onclick="openM('help')">Petunjuk</button></div></div></section>
+
+<section class="scr" id="tujuan"><div class="card"><h2>Tujuan Pembelajaran</h2><p>Setelah menggunakan media ini, kamu diharapkan mampu:</p><ul class="ob">
+<li>Memahami pengertian dasar kombinatorika.</li><li>Memahami aturan penjumlahan dan aturan perkalian dalam kaidah pencacahan.</li><li>Menentukan banyaknya kemungkinan suatu kejadian menggunakan aturan pencacahan.</li><li>Memahami dan menerapkan konsep faktorial.</li><li>Memahami konsep permutasi dan menyelesaikan permasalahannya.</li><li>Memahami konsep kombinasi dan menyelesaikan permasalahannya.</li><li>Membedakan penggunaan permutasi dan kombinasi dalam kehidupan sehari-hari.</li><li>Menyelesaikan masalah kontekstual yang berkaitan dengan kombinatorika.</li></ul></div>
+<button class="btn o" onclick="go('menu')">Kembali</button><button class="btn g" onclick="mi=0;mp();go('materi')">Lanjut ke Materi</button></section>
+
+<section class="scr" id="materi"><div class="card"><h2 id="mh"></h2><div id="mb"></div></div>
+<div class="nav"><span><button class="btn o" id="mk">Kembali</button><button class="btn" id="mn">Selanjutnya</button></span><span id="mpg"></span><button class="btn g" id="lat">Latihan</button></div></section>
+
+<section class="scr" id="game"><div class="hud"><span>⛳ Hole <b id="u1">1</b>/5</span><span>Par <b id="u2">2</b></span><span>Pukulan <b id="u3">0</b></span><span>Skor <b id="u4">0</b></span><span>⭐ <b id="u5">0</b></span></div>
+<div class="bar" style="margin-bottom:8px"><div id="pr"></div></div>
+<div class="cvw"><canvas id="cv" width="800" height="500" aria-label="Lapangan golf"></canvas>
+<p style="margin:8px 0 4px">Kekuatan pukulan: <b id="pwt">0%</b></p><div class="bar"><div id="pwb"></div></div>
+<div id="gmsg"></div>
+<button class="btn o sm" onclick="openM('help')">Petunjuk</button><button class="btn o sm" id="again">Ulangi Permainan</button><button class="btn o sm" id="endn">Selesai &amp; Refleksi</button><button class="btn o sm" id="lv">Menu</button></div></section>
+
+<section class="scr" id="refleksi"><div class="card"><h2>Refleksi Pembelajaran</h2><p>Pilih emoji (😞 = kurang sampai 🤩 = sangat) atau isi sesuai pendapatmu.</p><div id="rf"></div></div><button class="btn g" id="rs">Lihat Hasil Akhir</button></section>
+
+<section class="scr" id="hasil"><h2>Hasil Akhir</h2><div id="hs"></div><button class="btn g" id="rep">Main Lagi</button><button class="btn o" onclick="go('menu')">Kembali ke Menu Utama</button></section>
+
+<div class="ov" id="help"><div class="card md"><h2>Petunjuk Permainan</h2><ul class="ob">
+<li>Ada 5 hole. Setiap hole punya tema materi dan nilai par sendiri.</li>
+<li>Sebelum setiap pukulan, jawab soal kombinatorika dulu.</li>
+<li>Jawaban benar: kamu boleh memukul. Pada percobaan pertama +10 poin, percobaan berikutnya +5 poin.</li>
+<li>Jawaban salah: muncul pembahasan lalu soal baru. Dua jawaban salah berturut-turut pada satu pukulan menambah 1 pukulan (penalti).</li>
+<li>Cara memukul: tekan dan tarik dari layar (mouse atau sentuh) ke arah berlawanan dengan tujuan, lalu lepas. Semakin jauh tarikan, semakin kuat pukulan.</li>
+<li>Pasir memperlambat bola. Air mengembalikan bola ke posisi sebelumnya dengan penalti 1 pukulan. Pohon memantulkan bola. Bukit (panah) mendorong bola. Dinding memantulkan bola.</li>
+<li>Bola masuk jika melintasi lubang dengan kecepatan cukup pelan.</li>
+<li>Batas pukulan setiap hole adalah par + 5. Hole in one: 100 poin, Eagle 80, Birdie 60, Par 40, Bogey 25, Double Bogey 15.</li></ul><button class="btn g" onclick="closeM('help')">Mengerti</button></div></div>
+<div class="ov" id="qm"><div class="card md"><span class="tag" id="qh"></span><p id="qq" style="font-size:1.1rem"></p><div id="qo"></div><div id="qf"></div><button class="btn g" id="qn" style="display:none"></button></div></div>
+<div class="ov" id="hm"><div class="card md" style="text-align:center"><h2 id="ht"></h2><p id="hp"></p><button class="btn g" id="hnx"></button></div></div>
+
+<script>
+const $=s=>document.querySelector(s),R=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
+const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=R(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const SC=['menu','tujuan','materi','game','refleksi','hasil'];
+const go=id=>{SC.forEach(s=>$('#'+s).classList.toggle('on',s===id));scrollTo(0,0)};
+const openM=id=>$('#'+id).classList.add('on'),closeM=id=>$('#'+id).classList.remove('on');
+const F=n=>n<=1?1:n*F(n-1),Pm=(n,r)=>F(n)/F(n-r),Cm=(n,r)=>F(n)/(F(r)*F(n-r));
+const msg=t=>{$('#gmsg').innerHTML=t};
+
+/* ===== MATERI ===== */
+const pairs=()=>{let h='';for(let i=1;i<=3;i++)for(let j=1;j<=2;j++)h+=`<b>B${i}+C${j}</b>`;return `<div class="tg">${h}</div>`};
+const MT=[
+['A. Pengertian Kombinatorika',`<p><b>Kombinatorika</b> adalah cabang matematika yang mempelajari cara menghitung banyaknya kemungkinan atau susunan dari suatu kumpulan objek.</p><p class="ex">Contoh sehari-hari: menyusun 3 orang dalam antrean, memilih 2 menu dari 5 menu, atau membuat kode PIN dari beberapa angka.</p>`],
+['B. Aturan Penjumlahan',`<p>Jika suatu pekerjaan dapat dilakukan dengan <b>salah satu</b> dari beberapa cara yang saling lepas, yaitu cara pertama ada <i>n</i><sub>1</sub> pilihan dan cara kedua ada <i>n</i><sub>2</sub> pilihan, maka banyak cara seluruhnya adalah <b><i>n</i><sub>1</sub> + <i>n</i><sub>2</sub></b>.</p><p class="ex"><b>Contoh:</b> Dari kota A ke kota B tersedia 3 rute bus dan 2 rute kereta. Banyak pilihan rute = 3 + 2 = <b>5</b>.</p>`],
+['C. Aturan Perkalian',`<p>Jika suatu pekerjaan terdiri atas beberapa <b>tahap berurutan</b>, tahap pertama ada <i>n</i><sub>1</sub> cara dan tahap kedua ada <i>n</i><sub>2</sub> cara, maka banyak cara seluruhnya adalah <b><i>n</i><sub>1</sub> × <i>n</i><sub>2</sub></b>.</p><p>Ilustrasi: 3 baju (B1, B2, B3) dan 2 celana (C1, C2) menghasilkan 6 pasangan:</p>${pairs()}<p class="ex"><b>Contoh:</b> Ada 4 pilihan minuman dan 3 pilihan makanan. Memilih satu minuman dan satu makanan dapat dilakukan dengan 4 × 3 = <b>12</b> cara.</p>`],
+['D. Faktorial',`<p>Faktorial dari bilangan bulat <i>n</i> ≥ 1 ditulis <i>n</i>! dan didefinisikan:</p><p class="ex"><i>n</i>! = <i>n</i> × (<i>n</i>−1) × (<i>n</i>−2) × … × 1<br>Khusus: <b>0! = 1</b></p><p>Contoh: 3! = 3 × 2 × 1 = 6; 5! = 5 × 4 × 3 × 2 × 1 = 120; 6!/4! = (6 × 5 × 4!)/4! = 30.</p>`],
+['E. Permutasi',`<p><b>Permutasi</b> adalah penyusunan objek dengan <b>memperhatikan urutan</b>. Banyak permutasi <i>r</i> objek dari <i>n</i> objek berbeda:</p><p class="ex">P(<i>n</i>,<i>r</i>) = <i>n</i>! / (<i>n</i>−<i>r</i>)!</p><p><b>Contoh:</b> Dari 5 siswa dipilih ketua, wakil ketua, dan sekretaris.<br>P(5,3) = 5!/2! = 120/2 = <b>60</b> susunan (atau 5 × 4 × 3 = 60).</p>`],
+['F. Kombinasi',`<p><b>Kombinasi</b> adalah pemilihan objek <b>tanpa memperhatikan urutan</b>. Banyak kombinasi <i>r</i> objek dari <i>n</i> objek berbeda:</p><p class="ex">C(<i>n</i>,<i>r</i>) = <i>n</i>! / (<i>r</i>! (<i>n</i>−<i>r</i>)!)</p><p><b>Contoh:</b> Dari 5 siswa dipilih 2 perwakilan kelas.<br>C(5,2) = 5!/(2! × 3!) = 120/(2 × 6) = <b>10</b> cara.</p>`],
+['G. Perbedaan Permutasi dan Kombinasi',`<div class="wrap"><table><tr><th></th><th>Permutasi</th><th>Kombinasi</th></tr><tr><td>Pengertian</td><td>Penyusunan objek, urutan diperhatikan</td><td>Pemilihan objek, urutan tidak diperhatikan</td></tr><tr><td>Penggunaan</td><td>Juara, ketua-wakil-sekretaris, kode, susunan antrean</td><td>Tim, kelompok, perwakilan, memilih buah</td></tr><tr><td>Rumus</td><td>P(n,r) = n!/(n−r)!</td><td>C(n,r) = n!/(r!(n−r)!)</td></tr><tr><td>Contoh</td><td>Ketua, wakil, dan sekretaris dari 5 siswa: P(5,3) = 60</td><td>3 wakil dari 5 siswa: C(5,3) = 10</td></tr></table></div><p class="ex">Hubungan: P(n,r) = r! × C(n,r). Contoh: 60 = 3! × 10.</p>`]];
+let mi=0;
+function mp(){$('#mh').textContent=MT[mi][0];$('#mb').innerHTML=MT[mi][1];$('#mn').disabled=mi===MT.length-1;$('#mpg').textContent=`${mi+1} / ${MT.length}`}
+$('#mk').onclick=()=>{if(mi>0){mi--;mp()}else go('menu')};
+$('#mn').onclick=()=>{if(mi<MT.length-1){mi++;mp()}};
+$('#lat').onclick=()=>newGame();$('#play').onclick=()=>newGame();
+
+/* ===== BANK SOAL (5 level) ===== */
+function qs(q,o,c,ex){o=shuf(o.slice());return{q,o,a:o.indexOf(c),ex}}
+function qt(q,c,W,ex){const o=[c];for(const w of W)if(!o.includes(w))o.push(w);return qs(q,o.slice(0,4),c,ex)}
+function qn(q,c,pool,ex){const o=[c];for(const v of pool)if(v>0&&!o.includes(v))o.push(v);for(let d=1;o.length<4;d++)if(!o.includes(c+d))o.push(c+d);return qs(q,o.slice(0,4),c,ex)}
+const st=a=>()=>qt(...a),NM=['Andi','Sinta','Budi','Dewi','Rani','Joko'],nm=()=>NM[R(0,5)];
+const pr=(a,b)=>{let s=[];for(let i=a;i<=b;i++)s.push(i);return s.join(' × ')};
+const g1a=()=>{const a=R(2,5),b=R(2,4);return qn(`${nm()} memiliki ${a} baju dan ${b} celana. Berapa banyak pasangan pakaian (satu baju dan satu celana) yang dapat dipakai?`,a*b,[a+b,a*a,b*b],`Aturan perkalian: ${a} × ${b} = ${a*b} pasangan.`)};
+const g1b=()=>{const a=R(3,5),b=R(2,4);return qn(`Terdapat ${a} pilihan minuman dan ${b} pilihan makanan. Jika seseorang memilih satu minuman dan satu makanan, berapa banyak kemungkinan pilihannya?`,a*b,[a+b,a*a,a*b+a],`Memilih minuman lalu makanan adalah dua tahap berurutan, sehingga ${a} × ${b} = ${a*b} kemungkinan.`)};
+const g1c=()=>{const a=R(2,5),b=R(2,4);return qn(`Dari kota A ke kota B tersedia ${a} rute bus dan ${b} rute kereta. Berapa banyak pilihan jika ingin naik salah satu bus atau kereta?`,a+b,[a*b,a+b+2,a+b-1],`Memilih salah satu dari dua kelompok yang saling lepas memakai aturan penjumlahan: ${a} + ${b} = ${a+b}.`)};
+const g1d=()=>{const a=R(2,4),b=R(2,4),c=R(2,3);return qn(`${nm()} memiliki ${a} baju, ${b} celana, dan ${c} pasang sepatu. Berapa banyak cara berpakaian dengan memilih satu baju, satu celana, dan satu sepatu?`,a*b*c,[a+b+c,a*b,b*c+a],`Tiga tahap berurutan: ${a} × ${b} × ${c} = ${a*b*c} cara.`)};
+const g1e=()=>{const a=R(2,4),b=R(2,5);return qn(`Dari kota A ke kota B ada ${a} jalan, dan dari kota B ke kota C ada ${b} jalan. Berapa banyak cara pergi dari A ke C melalui B?`,a*b,[a+b,a*a,b*b],`Pergi dari A ke B lalu B ke C adalah dua tahap berurutan: ${a} × ${b} = ${a*b} cara.`)};
+const g2a=()=>{const n=R(4,6);return qn(`Tentukan nilai ${n}!`,F(n),[n*n,F(n-1),F(n+1)],`${n}! = ${pr(1,n).split(' × ').reverse().join(' × ')} = ${F(n)}.`)};
+const g2b=()=>{const n=R(5,8),k=R(3,n-2);return qn(`Berapakah hasil dari ${n}! / ${k}!?`,F(n)/F(k),[F(n-k),n*k,F(n)-F(k)],`${n}!/${k}! = ${pr(k+1,n).split(' × ').reverse().join(' × ')} = ${F(n)/F(k)}.`)};
+const g2c=()=>{const n=R(4,6);return qn(`Berapa banyak cara menyusun ${n} buku yang berbeda dalam satu baris?`,F(n),[n*n,n*(n-1),F(n-1)],`Susunan semua ${n} objek berbeda adalah ${n}! = ${F(n)} cara.`)};
+const LT='ABCDEFG';
+const g3a=()=>{const n=R(5,8);return qn(`Dari ${n} siswa akan dipilih ketua, wakil ketua, dan sekretaris. Berapa banyak susunan pengurus yang dapat dibentuk?`,Pm(n,3),[Cm(n,3),n**3,F(n)],`Urutan jabatan diperhatikan, jadi P(${n},3) = ${n}!/${n-3}! = ${n} × ${n-1} × ${n-2} = ${Pm(n,3)}.`)};
+const g3b=()=>{const n=R(4,5);return qn(`Berapa banyak susunan berbeda dari ${n} huruf berbeda (${LT.slice(0,n).split('').join(', ')}) jika seluruh huruf digunakan?`,F(n),[n*n,F(n-1),2*n],`Susunan seluruh ${n} huruf berbeda = ${n}! = ${F(n)}.`)};
+const g3c=()=>{const n=R(5,8);return qn(`Dari ${n} peserta lomba, berapa banyak kemungkinan susunan juara pertama dan kedua?`,Pm(n,2),[Cm(n,2),n*n,2*n],`P(${n},2) = ${n} × ${n-1} = ${Pm(n,2)}.`)};
+const g3d=()=>{const n=R(5,8),r=R(2,3);return qn(`Tentukan nilai P(${n},${r}).`,Pm(n,r),[Cm(n,r),n*r,F(r)],`P(${n},${r}) = ${n}!/${n-r}! = ${pr(n-r+1,n).split(' × ').reverse().join(' × ')} = ${Pm(n,r)}.`)};
+const g4a=()=>{const n=R(5,9);return qn(`Dari ${n} siswa akan dipilih 2 orang untuk menjadi perwakilan kelas. Berapa banyak cara memilihnya?`,Cm(n,2),[Pm(n,2),n*2,n*n],`Urutan tidak diperhatikan, jadi C(${n},2) = ${n}!/(2! × ${n-2}!) = ${Cm(n,2)}.`)};
+const g4b=()=>{const n=R(6,10);return qn(`Dari ${n} orang akan dipilih 3 orang sebagai anggota tim. Berapa banyak kemungkinan kelompok yang terbentuk?`,Cm(n,3),[Pm(n,3),n*3,F(n)],`C(${n},3) = ${n}!/(3! × ${n-3}!) = ${Pm(n,3)}/6 = ${Cm(n,3)}.`)};
+const g4c=()=>{const n=R(5,8);return qn(`Dari ${n} jenis buah akan dipilih 3 jenis buah. Berapa banyak cara memilihnya?`,Cm(n,3),[Pm(n,3),n*3,Cm(n,2)],`C(${n},3) = ${n}!/(3! × ${n-3}!) = ${Cm(n,3)}.`)};
+const g4d=()=>{const n=R(5,9),r=R(2,3);return qn(`Tentukan nilai C(${n},${r}).`,Cm(n,r),[Pm(n,r),n*r,F(n)/F(r)],`C(${n},${r}) = ${n}!/(${r}! × ${n-r}!) = ${Cm(n,r)}.`)};
+const g5a=()=>{const n=R(8,10);return qn(`Sebuah kelompok terdiri dari ${n} siswa. Berapa banyak cara memilih 3 orang sebagai perwakilan jika urutan tidak diperhatikan?`,Cm(n,3),[Pm(n,3),n*3,Cm(n,2)],`Urutan tidak penting, maka kombinasi: C(${n},3) = ${Cm(n,3)}.`)};
+const g5b=()=>{const n=R(6,8);return qn(`Dari ${n} orang akan dipilih ketua, sekretaris, dan bendahara. Berapa banyak susunan pengurus yang mungkin?`,Pm(n,3),[Cm(n,3),n**3,F(n)],`Jabatan berbeda berarti urutan penting, maka permutasi: P(${n},3) = ${n} × ${n-1} × ${n-2} = ${Pm(n,3)}.`)};
+const g5c=()=>{const n=R(5,7);return qn(`Sebuah kode terdiri dari 3 angka berbeda yang dipilih dari angka 1 sampai ${n}. Berapa banyak kode yang dapat dibuat?`,Pm(n,3),[Cm(n,3),n**3,F(n)],`Urutan angka membedakan kode, maka P(${n},3) = ${n} × ${n-1} × ${n-2} = ${Pm(n,3)}.`)};
+const g5d=()=>{const a=R(3,5),b=R(4,6);return qn(`Sebuah tim akan dibentuk dari ${a} siswa putra dan ${b} siswa putri. Berapa banyak cara memilih 1 putra dan 2 putri?`,a*Cm(b,2),[Cm(a+b,3),a*b*2,a+Cm(b,2)],`Pilih 1 putra: ${a} cara. Pilih 2 putri: C(${b},2) = ${Cm(b,2)} cara. Jadi ${a} × ${Cm(b,2)} = ${a*Cm(b,2)}.`)};
+const QB=[
+[st(['Aturan penjumlahan digunakan jika ...','pekerjaan dapat dilakukan dengan salah satu dari beberapa cara yang saling lepas',['pekerjaan dilakukan melalui beberapa tahap berurutan','urutan objek harus diperhatikan','semua objek dipilih sekaligus'],'Pada aturan penjumlahan, hanya satu dari beberapa cara yang dipilih, sehingga banyak caranya dijumlahkan.']),
+ st(['Jika suatu kejadian terdiri atas dua tahap berurutan, aturan yang digunakan adalah aturan ...','perkalian',['penjumlahan','pengurangan','pembagian'],'Tahap berurutan dihitung dengan aturan perkalian.']),g1a,g1b,g1c,g1d,g1e],
+[st(['Nilai 0! adalah ...','1',['0','2','tidak terdefinisi'],'Berdasarkan definisi, 0! = 1.']),
+ st(['Untuk bilangan bulat n ≥ 1, n! didefinisikan sebagai ...','hasil kali bilangan bulat positif dari n sampai 1',['jumlah bilangan bulat dari 1 sampai n','n × n','n pangkat dua'],'n! = n × (n−1) × … × 1.']),g2a,g2a,g2b,g2b,g2c],
+[st(['Permutasi digunakan jika ...','urutan objek diperhatikan',['urutan objek tidak diperhatikan','semua objek identik','hanya ada satu objek'],'Permutasi adalah penyusunan objek dengan memperhatikan urutan.']),
+ st(['Rumus P(n,r) adalah ...','n!/(n−r)!',['n!/(r!(n−r)!)','n!/r!','r!/(n−r)!'],'Permutasi r objek dari n objek: P(n,r) = n!/(n−r)!.']),g3a,g3b,g3c,g3d],
+[st(['Kombinasi digunakan jika ...','urutan objek tidak diperhatikan',['urutan objek diperhatikan','objek disusun dalam satu baris','objek boleh dipakai berulang tanpa batas'],'Kombinasi adalah pemilihan objek tanpa memperhatikan urutan.']),
+ st(['Nilai C(n,r) sama dengan ...','C(n, n−r)',['P(n,r)','C(r,n)','n! × r!'],'Memilih r objek sama banyak dengan memilih n−r objek yang ditinggalkan.']),g4a,g4b,g4c,g4d],
+[st(['Manakah masalah yang diselesaikan dengan kombinasi?','Memilih 3 orang dari 10 orang untuk menjadi anggota tim',['Memilih ketua, wakil, dan sekretaris dari 10 orang','Menyusun 5 huruf berbeda menjadi sebuah kata','Menyusun 4 orang dalam satu baris foto'],'Anggota tim tidak dibedakan urutannya, sehingga memakai kombinasi.']),
+ st(['Manakah masalah yang diselesaikan dengan permutasi?','Menentukan juara 1, 2, dan 3 dari 8 peserta',['Memilih 3 peserta dari 8 untuk dikirim ke lomba','Memilih 2 buku dari 6 buku untuk dipinjam','Memilih 4 orang untuk piket'],'Juara 1, 2, dan 3 memiliki urutan, sehingga memakai permutasi.']),g5a,g5b,g5c,g5d]];
+const deck=[[],[],[],[],[]],nextQ=h=>{if(!deck[h].length)deck[h]=shuf(QB[h].map((_,i)=>i));return QB[h][deck[h].pop()]()};
+
+/* ===== SUARA ===== */
+let AC=null,musOn=false,mt=null,mn=0;
+function ac(){if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(AC&&AC.state==='suspended')AC.resume();return AC}
+function tone(f,t=.15,ty='sine',v=.08,d=0){const a=ac();if(!a)return;const o=a.createOscillator(),g=a.createGain(),s=a.currentTime+d;o.type=ty;o.frequency.setValueAtTime(f,s);g.gain.setValueAtTime(v,s);g.gain.exponentialRampToValueAtTime(.001,s+t);o.connect(g);g.connect(a.destination);o.start(s);o.stop(s+t)}
+function sfx(k){({ok:()=>{tone(660,.12);tone(880,.2,'sine',.08,.12)},no:()=>tone(220,.3,'sawtooth',.05),hit:()=>{tone(180,.1,'square',.1);tone(900,.05,'triangle',.08)},bump:()=>tone(320,.05,'triangle',.05),splash:()=>{tone(500,.25,'sawtooth',.04);tone(200,.35,'sine',.06,.1)},win:()=>[523,659,784,1047].forEach((f,i)=>tone(f,.25,'triangle',.08,i*.15))})[k]()}
+const MEL=[262,330,392,523,392,330,294,349,440,349,294,247];
+$('#mus').onclick=()=>{musOn=!musOn;$('#mus').textContent='🎵 Musik: '+(musOn?'Nyala':'Mati');$('#mus').setAttribute('aria-pressed',musOn);if(musOn){ac();mt=setInterval(()=>tone(MEL[mn++%MEL.length],.4,'triangle',.03),420)}else clearInterval(mt)};
+function pop(t){const d=document.createElement('div');d.className='pop';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),1000)}
+function conf(n=80){for(let i=0;i<n;i++){const d=document.createElement('i');d.className='cf';d.style.cssText=`left:${R(0,100)}vw;background:hsl(${R(0,360)} 90% 60%);animation-duration:${R(20,45)/10}s;animation-delay:${R(0,10)/10}s`;document.body.appendChild(d);setTimeout(()=>d.remove(),5500)}}
+
+/* ===== LAPANGAN ===== */
+const HD=[
+{t:'Aturan Penjumlahan dan Perkalian',lv:'Beginner Golf',par:2,tee:[90,250],hole:[700,250],sand:[[330,40,170,90]],water:[],hill:[],tree:[]},
+{t:'Faktorial',lv:'Factorial Golf',par:3,tee:[90,420],hole:[700,90],sand:[[290,210,160,80]],water:[],hill:[],tree:[[480,320,24]]},
+{t:'Permutasi',lv:'Permutation Golf',par:3,tee:[90,250],hole:[710,250],sand:[],water:[[330,140,120,220]],hill:[],tree:[[600,190,22]]},
+{t:'Kombinasi',lv:'Combination Golf',par:4,tee:[80,430],hole:[710,70],sand:[[520,130,120,100]],water:[[250,250,230,70]],hill:[[560,300,170,150,0,-.03]],tree:[[390,140,24]]},
+{t:'Kombinatorika dalam Kehidupan',lv:'Champion Golf',par:4,tee:[80,250],hole:[725,250],sand:[[480,205,100,90]],water:[[300,0,70,195],[300,305,70,195]],hill:[[420,40,150,100,0,.03]],tree:[[630,160,22],[630,340,22]]}];
+const cv=$('#cv'),ctx=cv.getContext('2d');let S=null;
+const inR=(b,r)=>b.x>=r[0]&&b.x<=r[0]+r[2]&&b.y>=r[1]&&b.y<=r[1]+r[3];
+const NMF=(k,par)=>{const d=k-par;return k===1?['Hole in One',100,3]:d<=-2?['Eagle',80,3]:d===-1?['Birdie',60,3]:d===0?['Par',40,2]:d===1?['Bogey',25,1]:d===2?['Double Bogey',15,1]:['Over Par (+'+d+')',5,0]};
+function hud(){$('#u1').textContent=S.h+1;$('#u2').textContent=HD[S.h].par;$('#u3').textContent=S.k;$('#u4').textContent=S.score;$('#u5').textContent=S.stars;$('#pr').style.width=(S.res.length/5*100)+'%'}
+function newGame(){S={name:$('#nm').value.trim()||'Pemain',h:0,score:0,ok:0,no:0,tot:0,done:0,stars:0,res:[]};closeM('hm');closeM('qm');go('game');initHole()}
+function initHole(){const h=HD[S.h];S.ball={x:h.tee[0],y:h.tee[1],vx:0,vy:0};S.last={x:h.tee[0],y:h.tee[1]};S.k=0;S.lim=h.par+5;S.w=0;S.att=0;S.mode='ask';S.drag=null;S.sk=0;hud();msg(`Hole ${S.h+1}: ${h.t} (${h.lv}). Jawab soal dulu untuk memukul bola.`);askQ()}
+function askQ(){S.mode='ask';S.ans=false;S.Q=nextQ(S.h);$('#qh').textContent=`Hole ${S.h+1} · ${HD[S.h].t} · Percobaan ${S.att+1}`;$('#qq').innerHTML=S.Q.q;
+ $('#qo').innerHTML=S.Q.o.map((o,i)=>`<button class="op" data-i="${i}"><b>${'ABCD'[i]}.</b> ${o}</button>`).join('');$('#qf').innerHTML='';$('#qn').style.display='none';openM('qm')}
+$('#qo').onclick=e=>{const b=e.target.closest('.op');if(b&&S&&!S.ans)answer(+b.dataset.i)};
+function answer(i){S.ans=true;const Q=S.Q,ok=i===Q.a;let t='';
+ [...$('#qo').children].forEach((b,k)=>b.classList.add(k===Q.a?'ok':k===i?'no':'dim'));
+ if(ok){const p=S.att===0?10:5;S.ok++;S.score+=p;sfx('ok');pop('+'+p);S.qr='ok';t=`<p class="fok">✅ Benar! +${p} poin. Kamu boleh memukul bola.</p>`;$('#qn').textContent='Pukul Bola ⛳'}
+ else{S.no++;S.att++;S.w++;sfx('no');S.qr='no';let lb='Coba Soal Baru';t=`<p class="fno">❌ Belum tepat. Jawaban yang benar: ${Q.o[Q.a]}</p>`;
+  if(S.w>=2){S.w=0;S.k++;S.tot++;t+='<p class="fno">Penalti: 2 jawaban salah berturut-turut menambah 1 pukulan.</p>';if(S.k>=S.lim)lb='Lanjut'}
+  $('#qn').textContent=lb}
+ $('#qf').innerHTML=t+`<p>${Q.ex}</p>`;$('#qn').style.display='';hud()}
+$('#qn').onclick=()=>{closeM('qm');if(S.qr==='ok'){S.mode='aim';msg('🎯 Tekan dan tarik dari layar berlawanan arah tujuan, lalu lepas untuk memukul. Semakin jauh tarikan, semakin kuat pukulan.')}else if(S.k>=S.lim)finishHole(false);else askQ()};
+const ptr=e=>{const r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)*800/r.width,y:(e.clientY-r.top)*500/r.height}};
+cv.onpointerdown=e=>{if(!S||S.mode!=='aim')return;try{cv.setPointerCapture(e.pointerId)}catch(x){}S.drag=ptr(e)};
+cv.onpointermove=e=>{if(S&&S.drag)S.drag=ptr(e)};
+cv.onpointerup=e=>{if(!S||!S.drag)return;const d=ptr(e);S.drag=null;shoot(d)};
+cv.onpointercancel=()=>{if(S)S.drag=null};
+function shoot(d){const b=S.ball,dx=b.x-d.x,dy=b.y-d.y,dist=Math.hypot(dx,dy),pw=Math.min(dist,140)/140;if(pw<.06){msg('Tarikan terlalu pendek. Coba tarik lebih jauh.');return}
+ const v=pw*15;b.vx=dx/dist*v;b.vy=dy/dist*v;S.last={x:b.x,y:b.y};S.k++;S.tot++;S.mode='roll';sfx('hit');hud();msg('⛳ Bola meluncur…')}
+function afterStop(){if(S.k>=S.lim){finishHole(false);return}S.w=0;S.att=0;msg('Bola berhenti. Jawab soal untuk pukulan berikutnya.');askQ()}
+function step(){const b=S.ball,h=HD[S.h];let f=.985;
+ for(const s of h.sand)if(inR(b,s))f=.93;
+ for(const q of h.hill)if(inR(b,q)){b.vx+=q[4];b.vy+=q[5]}
+ b.vx*=f;b.vy*=f;b.x+=b.vx;b.y+=b.vy;
+ if(b.x<8){b.x=8;b.vx=-b.vx*.8;sfx('bump')}if(b.x>792){b.x=792;b.vx=-b.vx*.8;sfx('bump')}
+ if(b.y<8){b.y=8;b.vy=-b.vy*.8;sfx('bump')}if(b.y>492){b.y=492;b.vy=-b.vy*.8;sfx('bump')}
+ for(const t of h.tree){const dx=b.x-t[0],dy=b.y-t[1],d=Math.hypot(dx,dy),m=t[2]+8;if(d<m&&d>0){const nx=dx/d,ny=dy/d,dot=b.vx*nx+b.vy*ny;if(dot<0){b.vx=(b.vx-2*dot*nx)*.8;b.vy=(b.vy-2*dot*ny)*.8;sfx('bump')}b.x=t[0]+nx*m;b.y=t[1]+ny*m}}
+ for(const w of h.water)if(inR(b,w)){sfx('splash');S.k++;S.tot++;b.x=S.last.x;b.y=S.last.y;b.vx=b.vy=0;hud();msg('💦 Bola jatuh ke air! Kembali ke posisi sebelumnya, penalti +1 pukulan.');afterStop();return}
+ const sp=Math.hypot(b.vx,b.vy);
+ if(Math.hypot(b.x-h.hole[0],b.y-h.hole[1])<13&&sp<7){S.mode='sink';S.sk=0;b.vx=b.vy=0;return}
+ if(sp<.12){b.vx=b.vy=0;afterStop()}}
+function tick(){if(!S)return;if(S.mode==='roll')step();else if(S.mode==='sink'){S.sk++;const b=S.ball,h=HD[S.h];b.x+=(h.hole[0]-b.x)*.2;b.y+=(h.hole[1]-b.y)*.2;if(S.sk>=25)finishHole(true)}}
+function finishHole(done){if(S.mode==='done')return;S.mode='done';S.drag=null;const h=HD[S.h];let nm='Hole gagal',pt=0,st=0;
+ if(done){[nm,pt,st]=NMF(S.k,h.par);S.done++;sfx('win');conf(S.k===1?120:50)}else sfx('no');
+ S.score+=pt;S.stars+=st;S.res.push({nm,k:S.k,st});
+ $('#ht').textContent=done?(S.k===1?'🏌️ Hole in One!':nm):'⛳ Batas pukulan habis';
+ $('#hp').innerHTML=`${done?'Bola masuk lubang!':'Bola belum masuk lubang. Pelajari materinya lagi, lalu lanjutkan.'}<br>Hasil: <b>${nm}</b><br>Pukulan: <b>${S.k}</b> (par ${h.par})<br>Poin hole: <b>+${pt}</b><br>Bintang: <b>${'★'.repeat(st)+'☆'.repeat(3-st)}</b>`;
+ $('#hnx').textContent=S.h>=4?'Lanjut ke Refleksi':'Hole Berikutnya';hud();openM('hm')}
+$('#hnx').onclick=()=>{closeM('hm');if(S.h>=4)go('refleksi');else{S.h++;initHole()}};
+$('#again').onclick=()=>newGame();
+$('#endn').onclick=()=>{if(S){S.mode='done';S.drag=null}closeM('qm');go('refleksi')};
+$('#lv').onclick=()=>{if(S){S.mode='done';S.drag=null}closeM('qm');go('menu')};
+
+/* ===== GAMBAR ===== */
+function draw(){const h=HD[S.h],b=S.ball,t=performance.now()/1000;
+ for(let i=0;i<16;i++){ctx.fillStyle=i%2?'#3fa35d':'#46ae65';ctx.fillRect(i*50,0,50,500)}
+ ctx.fillStyle='#2f8c4d';ctx.fillRect(0,0,800,6);ctx.fillRect(0,494,800,6);
+ for(const s of h.sand){ctx.fillStyle='#f1d98b';ctx.beginPath();ctx.roundRect(s[0],s[1],s[2],s[3],26);ctx.fill();ctx.fillStyle='#d8bd6a';for(let i=0;i<14;i++){ctx.fillRect(s[0]+((i*37)%(s[2]-12))+6,s[1]+((i*53)%(s[3]-12))+6,3,3)}}
+ for(const w of h.water){ctx.fillStyle='#3aa0ff';ctx.beginPath();ctx.roundRect(w[0],w[1],w[2],w[3],14);ctx.fill();ctx.strokeStyle='#bfe3ff';ctx.lineWidth=2;for(let y=w[1]+16;y<w[1]+w[3]-6;y+=24){ctx.beginPath();for(let x=w[0]+8;x<w[0]+w[2]-8;x+=4)ctx.lineTo(x,y+Math.sin(x/8+t*3)*2);ctx.stroke()}}
+ for(const q of h.hill){ctx.fillStyle='rgba(255,255,255,.16)';ctx.beginPath();ctx.roundRect(q[0],q[1],q[2],q[3],40);ctx.fill();const a=Math.atan2(q[5],q[4]);ctx.fillStyle='rgba(255,255,255,.55)';for(let x=q[0]+30;x<q[0]+q[2]-10;x+=44)for(let y=q[1]+26;y<q[1]+q[3]-10;y+=44){ctx.save();ctx.translate(x,y);ctx.rotate(a);ctx.beginPath();ctx.moveTo(10,0);ctx.lineTo(-8,-8);ctx.lineTo(-8,8);ctx.fill();ctx.restore()}}
+ ctx.fillStyle='#fff';ctx.fillRect(h.tee[0]-14,h.tee[1]+10,28,5);
+ const [hx,hy]=h.hole;ctx.fillStyle='#10321e';ctx.beginPath();ctx.arc(hx,hy,13,0,7);ctx.fill();
+ ctx.strokeStyle='#fff';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(hx,hy);ctx.lineTo(hx,hy-52);ctx.stroke();
+ ctx.fillStyle='#ffd23f';ctx.beginPath();ctx.moveTo(hx,hy-52);ctx.lineTo(hx+26+Math.sin(t*5)*3,hy-44);ctx.lineTo(hx,hy-36);ctx.fill();
+ for(const r of h.tree){ctx.fillStyle='#00000033';ctx.beginPath();ctx.arc(r[0]+5,r[1]+7,r[2],0,7);ctx.fill();ctx.fillStyle='#1f6b3a';ctx.beginPath();ctx.arc(r[0],r[1],r[2],0,7);ctx.fill();ctx.fillStyle='#2f9455';ctx.beginPath();ctx.arc(r[0]-5,r[1]-5,r[2]*.6,0,7);ctx.fill()}
+ let rad=8;if(S.mode==='sink')rad=8*(1-S.sk/25)+.5;
+ ctx.fillStyle='#0004';ctx.beginPath();ctx.ellipse(b.x+2,b.y+4,rad,rad*.7,0,0,7);ctx.fill();ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(b.x,b.y,rad,0,7);ctx.fill();ctx.strokeStyle='#bbb';ctx.lineWidth=1;ctx.stroke();
+ if(S.drag&&S.mode==='aim'){const dx=b.x-S.drag.x,dy=b.y-S.drag.y,d=Math.hypot(dx,dy)||1,pw=Math.min(d,140)/140,L=60+pw*220;
+  ctx.strokeStyle='rgba(255,255,255,.6)';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(b.x,b.y);ctx.lineTo(S.drag.x,S.drag.y);ctx.stroke();
+  ctx.setLineDash([8,8]);ctx.strokeStyle='#ffd23f';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(b.x,b.y);ctx.lineTo(b.x+dx/d*L,b.y+dy/d*L);ctx.stroke();ctx.setLineDash([]);
+  $('#pwb').style.width=pw*100+'%';$('#pwt').textContent=Math.round(pw*100)+'%'}
+ else if(S.mode!=='aim'){$('#pwb').style.width='0';$('#pwt').textContent='0%'}}
+let lt=performance.now(),acc=0;
+function loop(t){acc+=Math.min(t-lt,50);lt=t;while(acc>=16.67){acc-=16.67;tick()}if(S&&$('#game').classList.contains('on'))draw();requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+
+/* ===== REFLEKSI & HASIL ===== */
+const TP=['Aturan penjumlahan','Aturan perkalian','Faktorial','Permutasi','Kombinasi','Soal kontekstual','Belum ada'];
+const RF=[['Apakah media pembelajaran KOMBI GOLF menarik untuk dimainkan?','s'],['Apakah permainan golf ini membantu kamu memahami materi kombinatorika?','s'],['Materi apa yang paling mudah kamu pahami?','t',TP],['Apakah kamu sudah dapat membedakan permutasi dan kombinasi?','t',['Ya, sudah paham','Sebagian sudah','Belum paham']],['Bagian mana dari permainan yang menurutmu paling menantang?','t',['Menjawab soal','Mengarahkan pukulan','Mengatur kekuatan pukulan','Rintangan pasir, air, dan bukit']],['Apakah belajar matematika menggunakan permainan golf membuat pembelajaran lebih menyenangkan?','s'],['Apa kesan dan pesan kamu setelah memainkan media pembelajaran ini?','c']];
+const REF={};
+$('#rf').innerHTML=RF.map((q,i)=>`<p><b>${i+1}. ${q[0]}</b></p>`+(q[1]==='s'?`<div class="em" data-k="${i}">${['😞','🙁','😐','🙂','🤩'].map((e,j)=>`<button data-v="${j+1}" aria-label="Nilai ${j+1} dari 5">${e}<small>${j+1}</small></button>`).join('')}</div>`:q[1]==='t'?`<select data-k="${i}" aria-label="Pilihan jawaban"><option value="">Pilih jawaban…</option>${q[2].map(t=>`<option>${t}</option>`).join('')}</select>`:`<textarea rows="3" data-k="${i}" placeholder="Tulis komentarmu di sini…"></textarea>`)).join('');
+$('#rf').onclick=e=>{const b=e.target.closest('.em button');if(!b)return;const w=b.parentNode;[...w.children].forEach(x=>x.classList.toggle('on',x===b));REF[w.dataset.k]=+b.dataset.v};
+$('#rf').oninput=e=>{const k=e.target.dataset.k;if(k!==undefined)REF[k]=e.target.value};
+$('#rs').onclick=()=>{if(!S){go('menu');return}showRes();go('hasil')};
+function showRes(){const t=S.ok+S.no,pc=t?Math.round(S.ok/t*100):0,rk=S.stars>=12?['Gold','🥇']:S.stars>=7?['Silver','🥈']:['Bronze','🥉'];
+ const m=pc>=80?'Luar biasa! Kamu menguasai kombinatorika dan bermain golf dengan hebat. Pertahankan!':pc>=60?'Bagus! Kamu sudah paham sebagian besar materi. Ulangi bagian yang masih sulit.':'Jangan menyerah! Pelajari materi lagi lalu main sekali lagi, kamu pasti bisa lebih baik.';
+ const sv=[0,1,5].map(i=>REF[i]).filter(Boolean),av=sv.length?(sv.reduce((a,b)=>a+b)/sv.length).toFixed(1):'-';
+ $('#hs').innerHTML=(S.done===5?`<div class="card" style="text-align:center"><div class="rank">🏆 Selamat! Kamu menyelesaikan semua hole!</div></div>`:'')+
+ `<div class="card"><h3>${esc(S.name)}</h3><div class="big">${S.score}<small> poin</small></div><div class="rank">${rk[1]} ${rk[0]}</div>
+ <div class="st"><div>✅ Benar<b>${S.ok}</b></div><div>❌ Salah<b>${S.no}</b></div><div>🎯 Keberhasilan<b>${pc}%</b></div><div>⛳ Pukulan<b>${S.tot}</b></div><div>🕳️ Hole selesai<b>${S.done}/5</b></div><div>⭐ Bintang<b>${S.stars}/15</b></div></div>
+ <div class="wrap"><table><tr><th>Hole</th><th>Hasil</th><th>Pukulan</th><th>Bintang</th></tr>${S.res.map((r,i)=>`<tr><td>${i+1}. ${HD[i].t}</td><td>${r.nm}</td><td>${r.k} (par ${HD[i].par})</td><td>${'★'.repeat(r.st)+'☆'.repeat(3-r.st)}</td></tr>`).join('')}</table></div>
+ <p class="mot">${m}</p></div>
+ <div class="card"><h3>Refleksimu</h3><p>Rata-rata penilaian: <b>${av}</b> / 5</p>${REF[2]?`<p>Paling mudah: ${esc(REF[2])}</p>`:''}${REF[3]?`<p>Membedakan permutasi dan kombinasi: ${esc(REF[3])}</p>`:''}${REF[4]?`<p>Paling menantang: ${esc(REF[4])}</p>`:''}${REF[6]?`<p>Kesan dan pesan: ${esc(REF[6])}</p>`:''}</div>`;
+ if(S.done===5){sfx('win');conf(120)}}
+$('#rep').onclick=()=>newGame();
+</script></body></html>
